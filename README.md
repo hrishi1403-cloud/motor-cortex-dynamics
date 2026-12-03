@@ -18,21 +18,27 @@ File: soc/soc.py
   <tr>
     <th>Before</th>
     <th>After</th>
+    <th>Shuffled SOC</th>
   </tr>
   <tr>
-    <td><img src="figures/non-stabilized-network.png" width="400"></td>
-    <td><img src="figures/stability-optimized-circuit.png" width="400"></td>
+    <td><img src="figures/non-stabilized-network.png" width="300"></td>
+    <td><img src="figures/stability-optimized-circuit.png" width="300"></td>
+    <td><img src="figures/shuffled-soc.png" width="300"></td>
   </tr>
 </table>
+
+The shuffled SOC keeps the exact weights the optimisation learned but moves them to random positions, shuffling the excitatory and inhibitory columns separately so each neuron stays excitatory or inhibitory. Its eigenvalues spread back out into a disk and the spectral abscissa rises to 6.60, which shows the stability comes from how the weights are arranged, not from their values.
 
 
 #### Training Curve
 
 <p align="center">
+
   <img src="figures/alpha-convergence.png" width="500">
+
 </p>
 
-The spectral abscissa α (the largest real part of W's eigenvalues) falls with each gradient-descent step. Training stops when α has changed by less than `tol` over the last 100 iterations.
+The spectral abscissa α (the largest real part of W's eigenvalues) falls with each gradient-descent step. Training stops when α has changed by less than 0.01 over the last 100 iterations.
 
 
 
