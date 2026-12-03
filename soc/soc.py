@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from scipy.linalg import solve_continuous_lyapunov
 
 """
-Guide to config block
+Guide to config block 
 
 (a) N is the number of neurons
 (b) M is the number of Excitatory Neurons 
@@ -30,12 +30,16 @@ N = 200
 def disk_viz(W):
 
     eigs = np.linalg.eigvals(W)
-    plt.figure(figsize = (5,5))
-    plt.scatter(eigs.real, eigs.imag, s = 10, c ="gray")
+    fig = plt.figure(figsize = (5,5))
+    plt.scatter(eigs.real, eigs.imag, s = 10, c ="black")
     plt.title(f"Eigenvalue Disk with Spectral Abscissa: {eigs.real.max():.2f}")
     plt.axvline(1, ls="--", c ="red")
     plt.gca().set_aspect("equal")
     plt.show()
+
+    return fig
+
+
 
 def lya_q_p(W,s):
 
